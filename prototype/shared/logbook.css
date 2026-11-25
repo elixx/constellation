@@ -1,0 +1,175 @@
+    /* Event logbook drawer (shared/logbook.js): same look on both pages. */
+    .ops { display: flex; flex-direction: column; gap: 12px; }
+    .ops .kicker {
+      font-family: "IBM Plex Mono", monospace;
+      font-size: 10px;
+      letter-spacing: 0.12em;
+      text-transform: uppercase;
+      color: var(--faint);
+      margin-bottom: 4px;
+    }
+    .kinds { display: flex; flex-wrap: wrap; gap: 6px; }
+    .kinds button {
+      min-height: 36px;
+      padding: 0 10px;
+      font-size: 12px;
+    }
+    .kinds button.on { background: var(--bg-4); border-color: var(--body); }
+    .form { display: flex; flex-direction: column; gap: 8px; }
+    .form label {
+      display: flex;
+      flex-direction: column;
+      gap: 4px;
+      color: var(--muted);
+      font-size: 11px;
+    }
+    .form input, .form select, .form textarea {
+      background: var(--bg);
+      border: 1px solid var(--line);
+      padding: 8px;
+      min-height: 36px;
+    }
+    .form textarea { min-height: 72px; resize: vertical; }
+    .scale {
+      display: grid;
+      grid-template-columns: repeat(11, 1fr);
+      gap: 2px;
+    }
+    .scale button { min-height: 32px; padding: 0; font-size: 11px; }
+    .scale button.on { background: var(--ms); border-color: var(--ms); color: #fff; }
+    .seg { display: flex; gap: 2px; }
+    .seg button { flex: 1; min-height: 36px; padding: 0; }
+    .seg button.on { background: var(--gi); border-color: var(--gi); color: #10100e; }
+    .primary {
+      min-height: 44px;
+      background: var(--body);
+      border-color: var(--body);
+      color: #1a1208;
+      font-weight: 600;
+    }
+    .event-list { display: flex; flex-direction: column; gap: 6px; }
+    .event {
+      border: 1px solid var(--line);
+      padding: 8px;
+      background: var(--bg);
+      font-size: 12px;
+    }
+    .event header {
+      display: flex;
+      justify-content: space-between;
+      border: 0;
+      padding: 0;
+      background: transparent;
+      min-height: 0;
+      gap: 8px;
+    }
+    .event .kind {
+      font-family: "IBM Plex Mono", monospace;
+      font-size: 10px;
+      letter-spacing: 0.08em;
+      text-transform: uppercase;
+      color: var(--body);
+    }
+    .add-field {
+      display: grid;
+      grid-template-columns: repeat(2, minmax(0, 1fr));
+      gap: 6px;
+    }
+
+    /* Presence chips (GI symptoms) — tap to toggle, no severity preselected anywhere. */
+    .chiprow { display: flex; flex-wrap: wrap; gap: 4px; }
+    .chiprow .chip {
+      min-height: 30px;
+      padding: 0 9px;
+      font-size: 11px;
+      border: 1px solid var(--line);
+      background: var(--bg);
+      color: var(--muted);
+      cursor: pointer;
+    }
+    .chiprow .chip.on { background: var(--gi); border-color: var(--gi); color: #10100e; font-weight: 600; }
+
+    /* Per-area better/same/worse rows with optional region toggles. */
+    .arearow {
+      display: grid;
+      grid-template-columns: 96px 1fr;
+      gap: 6px;
+      align-items: center;
+      padding: 4px 0;
+      border-bottom: 1px solid var(--line);
+    }
+    .arearow:last-child { border-bottom: 0; }
+    .arearow .alabel {
+      font-family: "IBM Plex Mono", monospace;
+      font-size: 10px;
+      letter-spacing: 0.06em;
+      text-transform: uppercase;
+      color: var(--muted);
+    }
+    .arearow .seg { min-width: 0; }
+    .regions {
+      grid-column: 1 / -1;
+      display: flex;
+      flex-wrap: wrap;
+      gap: 4px;
+      padding: 2px 0 4px;
+    }
+    .regions[hidden] { display: none; }
+    .regions .rrow { display: flex; flex-wrap: wrap; align-items: center; gap: 5px; }
+    .arearow .region-toggle { grid-column: 1 / -1; justify-self: start; }
+    .vendor-json { white-space: pre-wrap; overflow-wrap: anywhere; max-width: 100%; }
+    .event header { flex-wrap: wrap; }
+    .ev-body { overflow-wrap: anywhere; }
+    .regions .rlabel {
+      font-family: "IBM Plex Mono", monospace;
+      font-size: 10px;
+      letter-spacing: 0.06em;
+      text-transform: uppercase;
+      color: var(--faint);
+      align-self: center;
+    }
+    .regions .rseg { display: flex; gap: 2px; }
+    .regions .rseg button { min-height: 26px; padding: 0 7px; font-size: 10px; }
+    .regions .rseg button.on { background: var(--ms); border-color: var(--ms); color: #fff; }
+    .regions .rseg button.r-clear { color: var(--faint); font-size: 10px; }
+    .hint { font-size: 10px; color: var(--faint); }
+
+    /* Provenance + status badges, edit bar, sync note. */
+    .badge {
+      font-family: "IBM Plex Mono", monospace;
+      font-size: 9px;
+      letter-spacing: 0.08em;
+      text-transform: uppercase;
+      border: 1px solid var(--line);
+      padding: 1px 5px;
+      color: var(--muted);
+      white-space: nowrap;
+    }
+    .badge.src-garmin { color: #6aa89a; border-color: #6aa89a; }
+    .badge.src-assistant { color: #d08a3a; border-color: #d08a3a; }
+    .badge.status-draft { color: #c45c52; border-color: #c45c52; }
+    .badge.status-edited { color: #d08a3a; border-color: #d08a3a; }
+    .event.draft { border-style: dashed; }
+    .badges { display: flex; gap: 4px; flex-wrap: wrap; }
+    .ev-actions { display: flex; gap: 8px; margin-top: 4px; }
+    .linkbtn {
+      background: transparent;
+      border: 0;
+      padding: 0;
+      min-height: 0;
+      font-size: 11px;
+      color: var(--body);
+      text-decoration: underline;
+      cursor: pointer;
+    }
+    .evnotes { color: var(--muted); margin-top: 4px; white-space: pre-wrap; }
+    .syncnote { font-size: 10px; color: var(--faint); }
+    .syncnote.err { color: #c45c52; }
+    .syncnote.ok { color: #7d9a64; }
+
+    @media (max-width: 480px) {
+      .arearow { grid-template-columns: 1fr; }
+      .arearow .alabel { padding-top: 2px; }
+      .form .seg button { min-height: 32px; font-size: 11px; }
+      .add-field { grid-template-columns: 1fr; }
+    }

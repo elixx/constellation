@@ -1,0 +1,31 @@
+# Python
+__pycache__/
+*.py[cod]
+.venv/
+venv/
+
+# Data & scratch
+*.sqlite3
+*.db
+*.parquet
+data/
+scratch/
+
+# OS
+.DS_Store
+Thumbs.db
+
+# Prototype outputs (inline personal data) and fetched vendor lib
+prototype/constellation-*.html
+prototype/constellation-*.json
+prototype/openmeteo-daily.json
+prototype/lightweight-charts.standalone.production.js
+prototype/shots/
+prototype/*.log
+prototype/*.part
+
+# Verification runtime artifacts
+prototype/dumps/
+
+# AI analyst provider config: the server's own copy; config/analyst-providers.example.json is the template
+config/analyst-providers.json

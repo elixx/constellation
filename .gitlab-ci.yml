@@ -1,0 +1,28 @@
+# Constellation CI: unit tests only.
+#
+# Runs for every merge request and every push to main (branches with an open
+# MR run only the MR pipeline, no duplicates). "Pipelines must succeed" is
+# enabled in the project settings, so a red pipeline blocks merging to main.
+#
+#   test          — stdlib unittest suite in tests/ (no dependencies; the
+#                   prototype is stdlib-only and stays that way)
+
+
+workflow:
+  rules:
+    - if: $CI_PIPELINE_SOURCE == "merge_request_event"
+    - if: $CI_COMMIT_BRANCH && $CI_OPEN_MERGE_REQUESTS
+      when: never
+    - if: $CI_COMMIT_BRANCH == $CI_DEFAULT_BRANCH
+
+stages:
+  - test
+
+test:
+  stage: test
+  # Same base image and Python as the production Dockerfile.
+  image: python:3.12-slim
+  script:
+    - python -VV
+    - python -m pip install --quiet -r requirements-dev.txt
+    - python -m unittest discover -s tests -t . -v

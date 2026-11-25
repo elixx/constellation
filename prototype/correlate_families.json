@@ -1,0 +1,36 @@
+{
+  "families": {
+    "hrv": ["ln_rmssd", "hrv7", "hrv_band_lo", "hrv_band_hi", "hrv_cv7", "hrv_weekly", "hrv_ms"],
+    "rhr": ["rhr", "rhr_dev"],
+    "resp": ["resp_rate", "resp_dev", "breath_var"],
+    "spo2": ["spo2_avg", "spo2_nadir", "t90", "odi3"],
+    "arch": ["tst_h", "sleep_eff", "waso_min", "deep_pct", "rem_pct", "frag_idx", "sleep_debt7", "deep_min", "rem_min", "sleep_h"],
+    "circ": ["onset_h", "midpoint_h", "midpoint_sd7", "sri7"],
+    "rhythm": ["is7", "iv7", "hr_mesor", "hr_amp", "hr_acro_h", "hr_pr", "hr_dip", "day_hr"],
+    "body": ["weight_kg"],
+    "stress": ["stress_awake", "stress_hi_min", "stress_rest_pct", "day_stress"],
+    "bb": ["bb_drain", "body_battery"],
+    "bb_night": ["bb_charge", "bb_charge_rate", "bb_peak"],
+    "move": ["steps", "longest_sed_h", "active_bins", "sed_bouts_60", "sed_min_60", "sed_bouts_120", "sed_min_120", "sed_bouts_180", "sed_min_180", "train_load", "activity_min", "intensity_min"],
+    "hr_rec": ["hr_rec_n", "hr_rec_med", "hr_rec_p90", "hr_rec_max"],
+    "hr_morn": ["hr_wake", "hr_morn_pk_m", "hr_morn_rng", "hr_morn_sd"],
+    "env": ["tmax_c", "tmin_c", "t_range_c", "tmax_d24", "app_tmax_c", "rh_mean", "dew_c", "pressure_hpa", "pressure_d24", "pressure_range", "pressure_tend3h", "daylight_h", "sunshine_h"],
+    "agent": ["h_user_msgs", "h_active_h", "h_late_msgs", "h_presleep_msgs", "agent_tokens", "agent_msgs", "agent_calls"],
+    "adi": ["adi", "unrestored"],
+    "contrast": ["presleep_stress_3h", "presleep_hr_3h", "presleep_bb", "morn_eve_stress_gap", "morn_eve_hr_gap", "wake_stress_slope"],
+    "nap": ["nap_min", "nap_n", "nap_end_h", "nap_stress", "nap_bb"],
+    "sleep24": ["sleep_24h_h"],
+    "sri_nap": ["sri7_nap"]
+  },
+  "linked": {
+    "adi": ["hrv", "rhr", "resp", "arch", "bb_night"],
+    "rhr": ["rhythm", "hr_rec", "hr_morn", "contrast"],
+    "rhythm": ["hr_rec", "hr_morn"],
+    "hrv": ["bb_night"],
+    "bb_night": ["bb", "contrast"],
+    "stress": ["contrast"],
+    "contrast": ["stress", "rhr", "hr_morn", "bb", "bb_night"],
+    "sleep24": ["arch", "nap"],
+    "sri_nap": ["circ", "nap"]
+  }
+}

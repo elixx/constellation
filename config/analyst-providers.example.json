@@ -1,0 +1,22 @@
+{
+  "default": {"provider": "local", "model": "qwen3.8:latest"},
+  "providers": [
+    {
+      "id": "local",
+      "label": "Local (this machine)",
+      "kind": "ollama",
+      "base_url": "http://127.0.0.1:11434",
+      "local": true,
+      "default_model": "qwen3.8:latest",
+      "options": {"num_ctx": 131072, "num_predict": 1536, "keep_alive": "3h"}
+    },
+    {
+      "id": "lan",
+      "label": "LAN host",
+      "kind": "ollama",
+      "base_url": "http://192.168.1.60:11434",
+      "local": true,
+      "options": {"num_ctx": 65536, "num_predict": 1536, "keep_alive": "3h"}
+    }
+  ]
+}

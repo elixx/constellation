@@ -1,0 +1,93 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>Constellation — day review</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=IBM+Plex+Mono:wght@400;500&family=IBM+Plex+Sans:ital,wght@0,400;0,500;0,600;1,400&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="review.css" />
+  <link rel="stylesheet" href="noteworthy_panel.css" />
+  <link rel="stylesheet" href="analyst_panel.css" />
+  <link rel="stylesheet" href="../shared/logbook.css" />
+  <link rel="stylesheet" href="../daytime_panel.css" />
+  <link rel="stylesheet" href="../shared/inspector.css" />
+  <link rel="stylesheet" href="../shared/refresh.css" />
+</head>
+<body>
+  <div class="app">
+    <header>
+      <div class="brand">
+        <strong>CONSTELLATION</strong>
+        <span>day review · Mongo pool · Garmin read-only</span>
+      </div>
+      <div class="sources">
+        <span class="src on body">Garmin</span>
+        <span class="src on agent">Agent</span>
+        <span class="src env" id="srcWeather">Weather unbound</span>
+        <span class="src" id="srcDerived">Derived</span>
+        <span class="src on">Events</span>
+      </div>
+      <div class="toolbar">
+        <button type="button" id="btnPrevDay" class="ghost day-nav" aria-label="Previous day" title="Step the selected day back (older) to the previous date on the rail. Key: Left arrow.">&laquo;</button>
+        <div class="view-toggle" id="viewToggle" role="group" aria-label="Review view mode" title="Switch primary display between Night (sleep &amp; overnight autonomic), Full day (24h unified cycle canvas noon-to-noon with whole night band &amp; boundary contrast), and Day (morning HR, HR recovery, sedentary bouts, day stress, energy envelope, movement &amp; Day so far intraday timeline). Saved in this browser.">
+          <button type="button" data-view="night" id="btnViewNight" class="vt-btn active" aria-pressed="true" title="Night view: sleep architecture, overnight HRV/RHR/SpO2, hypnogram (keyed by wake date)."><span class="vt-ico" aria-hidden="true">☾</span>Night</button>
+          <button type="button" data-view="fullday" id="btnViewFull" class="vt-btn" aria-pressed="false" title="Full day view: 24h unified cycle canvas (noon-to-noon) with complete night band, boundary contrast chips, and continuous intraday lanes (keyed by wake date)."><span class="vt-ico" aria-hidden="true">◐</span>Full day</button>
+          <button type="button" data-view="day" id="btnViewDay" class="vt-btn" aria-pressed="false" title="Day view: morning HR, post-spike HR recovery, sedentary bouts, day stress, energy envelope, movement &amp; Day so far intraday timeline (keyed by local date)."><span class="vt-ico" aria-hidden="true">☀</span>Day</button>
+        </div>
+        <button type="button" id="btnNextDay" class="ghost day-nav" aria-label="Next day" title="Step the selected day forward (newer) to the next date on the rail. Key: Right arrow.">&raquo;</button>
+        <button type="button" id="btnAnalyst" class="ghost" aria-controls="analyst" aria-expanded="false" title="Ask the analyst about Constellation's metrics and methods. Answers come from the project docs, not your data.">Ask</button>
+        <div class="rf" id="rf">
+          <a class="rf-nav" href="constellation-chart.html">Chart &rarr;</a>
+          <span class="rf-built" id="rfBuilt"></span>
+          <button type="button" id="btnRefresh" class="rf-btn" title="Re-export from Garmin, Agent and Open-Meteo and rebuild both pages">Refresh</button>
+        </div>
+        <button type="button" id="btnOps" class="ghost ops-toggle" aria-label="Collapse or expand the right data drawer" aria-controls="ops" aria-expanded="true" title="Collapse or expand the right data drawer. Saved in this browser."><span class="ops-chev" aria-hidden="true">&#9656;</span></button>
+      </div>
+    </header>
+    <aside class="rail" id="rail"></aside>
+    <main class="stage" id="stage"></main>
+    <aside class="ops" id="ops"></aside>
+  </div>
+  <aside class="analyst" id="analyst" aria-label="Analyst" hidden></aside>
+  <script>
+    const DATA = null; //__DATA__
+    const DERIVED = null; //__DERIVED__
+  </script>
+  <script src="../shared/core.js"></script>
+  <script src="../shared/logbook.js"></script>
+  <script src="../shared/inspector.js"></script>
+  <script src="state.js"></script>
+  <script src="derived.js"></script>
+  <script src="event_context.js"></script>
+  <script src="../correlate_families.json" data-const="CORRELATE_FAMILIES"></script>
+  <script src="correlate.js"></script>
+  <script src="signals.js"></script>
+  <script src="intraday.js"></script>
+  <script src="fullday.js"></script>
+  <script src="overnight.js"></script>
+  <script src="families.js"></script>
+  <script src="../daytime_analysis.js"></script>
+  <script src="../noteworthy.js"></script>
+  <script src="../daytime_rules.json" data-const="DAYTIME_RULES"></script>
+  <script src="../daytime_panel.js"></script>
+  <script src="noteworthy_panel.js"></script>
+  <script src="rail.js"></script>
+  <script src="stage.js"></script>
+  <script src="ops.js"></script>
+  <script src="boot.js"></script>
+  <div class="rf-msg" id="rfMsg" role="status" aria-live="polite" hidden></div>
+  <script src="../shared/refresh.js"></script>
+  <!-- AI analyst: each file is its own script block, so an error in one can't stop the others. -->
+  <script src="analyst_sections.js"></script>
+  <!-- Section describers, part B1 -->
+  <script src="analyst_sections_b1.js"></script>
+  <!-- Section describers, part B2 -->
+  <script src="analyst_sections_b2.js"></script>
+  <!-- Insights bundle -->
+  <script src="analyst_insights.js"></script>
+  <!-- Analyst panel -->
+  <script src="analyst_panel.js"></script>
+</body>
+</html>

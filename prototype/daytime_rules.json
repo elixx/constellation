@@ -1,0 +1,26 @@
+{
+  "version": 1,
+  "baselineWindows": [28, 60, 90],
+  "historyDays": 180,
+  "minPairs": 20,
+  "minEffective": 10,
+  "lags": [0, 1, 2],
+  "qThreshold": 0.1,
+  "minEffect": 0.3,
+  "unusualZ": 2,
+  "maxHints": 4,
+  "candidates": [
+    "x_sed_bouts_60", "x_sed_min_60", "x_sed_bouts_120", "x_sed_min_120",
+    "x_sed_bouts_180", "x_sed_min_180", "x_hr_rec_n", "x_hr_rec_med",
+    "x_hr_rec_p90", "x_hr_rec_max", "x_hr_wake", "x_hr_morn_pk_m",
+    "x_hr_morn_rng", "x_hr_morn_sd"
+  ],
+  "outcomes": [
+    {"key": "symptom.energy", "reason": "Directly logged perceived energy; not inferred from the watch."},
+    {"key": "symptom.fog", "reason": "Directly logged cognitive symptoms; requires consistent logging."},
+    {"key": "symptom.pain", "reason": "Directly logged pain; requires consistent logging."},
+    {"key": "symptom.spasticity", "reason": "Directly logged spasticity; requires consistent logging."},
+    {"key": "x_sleep_eff", "reason": "Sleep-efficiency proxy for load/recovery questions; not a wellbeing label. Day D precedes night D+1, not night D."},
+    {"key": "x_ln_rmssd", "reason": "Nightly HRV proxy, not subjective wellbeing. Intraday-era data only; day D precedes night D+1."}
+  ]
+}

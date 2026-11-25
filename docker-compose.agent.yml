@@ -1,0 +1,12 @@
+# Optional: the agent-usage source. Leave this file out and the stats build without it.
+# Use with the base file:  docker compose -f docker-compose.yml -f docker-compose.agent.yml up -d
+# CONSTELLATION_AGENT_DB_HOST points at the agent's SQLite session store; its -wal and -shm
+# sidecars are mounted read-only too (they must exist, as SQLite creates them in WAL mode).
+services:
+  constellation:
+    volumes:
+      - ${CONSTELLATION_AGENT_DB_HOST:-./data/agent/state.db}:/data/agent/state.db:ro
+      - ${CONSTELLATION_AGENT_WAL_HOST:-./data/agent/state.db-wal}:/data/agent/state.db-wal:ro
+      - ${CONSTELLATION_AGENT_SHM_HOST:-./data/agent/state.db-shm}:/data/agent/state.db-shm:ro
+    environment:
+      - CONSTELLATION_AGENT_DB=/data/agent/state.db

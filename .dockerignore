@@ -1,0 +1,39 @@
+# Version control
+.git/
+.gitignore
+.gitattributes
+
+# Python artifacts
+__pycache__/
+*.py[cod]
+.venv/
+venv/
+
+# Databases and data scratch
+*.sqlite3
+*.db
+*.parquet
+data/
+scratch/
+
+# OS metadata
+.DS_Store
+Thumbs.db
+
+# Prototype outputs and runtime artifacts
+prototype/constellation-*.html
+prototype/constellation-*.json
+prototype/openmeteo-daily.json
+prototype/lightweight-charts.standalone.production.js
+prototype/shots/
+prototype/*.log
+prototype/*.part
+prototype/dumps/
+
+# Task notes
+TASK-*.md
+
+# CI-only files (tests run in CI, not in the container; compose builds from source)
+.gitlab-ci.yml
+tests/
+docs/

@@ -1,0 +1,55 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>Constellation — chart</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=IBM+Plex+Mono:wght@400;500&family=IBM+Plex+Sans:wght@400;500;600&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="chart.css" />
+  <link rel="stylesheet" href="../shared/logbook.css" />
+  <link rel="stylesheet" href="../shared/inspector.css" />
+  <link rel="stylesheet" href="../shared/refresh.css" />
+</head>
+<body>
+  <div class="app">
+    <header>
+      <div class="brand">CONSTELLATION<span>chart</span></div>
+      <div class="cov" id="cov"></div>
+        <div class="rf" id="rf">
+          <a class="rf-nav" href="constellation-review.html">Review &rarr;</a>
+          <span class="rf-built" id="rfBuilt"></span>
+          <button type="button" id="btnRefresh" class="rf-btn" title="Re-export from Garmin, Agent and Open-Meteo and rebuild both pages">Refresh</button>
+        </div>
+      <button type="button" id="btnOps" class="ops-toggle" aria-label="Collapse or expand the right data drawer" aria-controls="ops" aria-expanded="true" title="Collapse or expand the right data drawer. Saved in this browser."><span class="ops-chev" aria-hidden="true">&#9656;</span></button>
+    </header>
+    <div class="toolbar" id="toolbar"></div>
+    <aside class="rail" id="rail"></aside>
+    <section class="stage"><div class="legend" id="legend" role="list" aria-label="Plotted lines"></div><div id="chart"></div><div class="hover-tip" id="hoverTip" aria-hidden="true"></div></section>
+    <aside class="ops" id="ops"></aside>
+    <div class="readout" id="readout">Crosshair a point.</div>
+  </div>
+  <script>/*__LWC__*/</script>
+  <script>
+    const DATA = null; //__DATA__
+    const DERIVED = null; //__DERIVED__
+  </script>
+  <script src="../shared/core.js"></script>
+  <script src="../shared/logbook.js"></script>
+  <script src="../shared/inspector.js"></script>
+  <script src="state.js"></script>
+  <script src="data.js"></script>
+  <script src="stats.js"></script>
+  <script src="markers.js"></script>
+  <script src="intraday.js"></script>
+  <script src="view.js"></script>
+  <script src="style.js"></script>
+  <script src="plot.js"></script>
+  <script src="legend.js"></script>
+  <script src="ui.js"></script>
+  <script src="boot.js"></script>
+  <div class="rf-msg" id="rfMsg" role="status" aria-live="polite" hidden></div>
+  <script src="../shared/refresh.js"></script>
+</body>
+</html>

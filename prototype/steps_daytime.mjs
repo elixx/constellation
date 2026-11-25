@@ -1,0 +1,165 @@
+export default [
+  {
+    label: "daytime lab absent in Night view",
+    eval: () => { document.getElementById('btnViewNight').click(); return document.getElementById('daytimeLab') === null; },
+    expect: true,
+  },
+  {
+    label: "daytime lab present in Day view",
+    eval: () => { document.getElementById('btnViewDay').click(); return document.getElementById('daytimeLab') !== null; },
+    expect: true,
+  },
+  {
+    label: "daytime lab present in Full day view",
+    eval: () => { document.getElementById('btnViewFull').click(); return document.getElementById('daytimeLab') !== null; },
+    expect: true,
+  },
+  {
+    label: "stable DOM IDs present in lab",
+    eval: () => { document.getElementById('btnViewDay').click(); const ids = ['daytimeLab', 'labMetric', 'labOutcome', 'labMode', 'labBaseline', 'labSummary', 'labBaselines', 'labHints', 'labSuggestions', 'labResults']; return ids.every(id => document.getElementById(id) !== null); },
+    expect: true,
+  },
+  {
+    label: "14 candidate metric options present",
+    eval: () => { const sel = document.getElementById('labMetric'); if (!sel) return false; const opts = [...sel.options].map(o => o.value); const expected = ['x_sed_bouts_60', 'x_sed_min_60', 'x_sed_bouts_120', 'x_sed_min_120', 'x_sed_bouts_180', 'x_sed_min_180', 'x_hr_rec_n', 'x_hr_rec_med', 'x_hr_rec_p90', 'x_hr_rec_max', 'x_hr_wake', 'x_hr_morn_pk_m', 'x_hr_morn_rng', 'x_hr_morn_sd']; return opts.length === 14 && expected.every(k => opts.includes(k)); },
+    expect: true,
+  },
+  {
+    label: "baseline inspector rows for 28/60/90d",
+    eval: () => { const tbody = document.querySelector('#labBaselines tbody') || document.getElementById('labBaselines'); if (!tbody) return false; const rows = tbody.querySelectorAll('tr, .baseline-row'); if (rows.length !== 3) return false; return [...rows].every(r => { const t = r.textContent; return (t.includes('28') || t.includes('60') || t.includes('90')) && /ok|insufficient|missing|zero_mad/.test(t); }); },
+    expect: true,
+  },
+  {
+    label: "outcome dropdown starts with empty explicit choice",
+    eval: () => { const sel = document.getElementById('labOutcome'); if (!sel) return false; const first = sel.options[0]; const res = document.getElementById('labResults'); return sel.value === '' && first && first.textContent.includes('Choose an outcome') && res && res.textContent.includes('outcome'); },
+    expect: true,
+  },
+  {
+    label: "rules suggestions rendered with counts, reason, and buttons",
+    eval: () => { const el = document.getElementById('labSuggestions'); if (!el) return false; const items = el.querySelectorAll('.sug-item, li, tr'); const btns = el.querySelectorAll('button[data-outcome]'); return items.length === 6 && btns.length > 0; },
+    expect: true,
+  },
+  {
+    label: "clicking eligible suggestion selects outcome and runs scan",
+    eval: () => { const btn = document.querySelector('#labSuggestions button[data-outcome]'); if (!btn) return false; const k = btn.dataset.outcome; btn.click(); const sel = document.getElementById('labOutcome'); const tbl = document.querySelector('#labResults table'); return sel.value === k && state.lab.outcome === k && !!tbl; },
+    expect: true,
+  },
+  {
+    label: "mode and baseline controls update state and scan",
+    eval: () => { const change=(id,v)=>{const el=document.getElementById(id);el.value=v;el.dispatchEvent(new Event('change'));}; change('labMode','raw'); if(state.lab.mode!=='raw'||document.getElementById('labMode').value!=='raw')return false; change('labMode','prior'); change('labBaseline','60'); change('labMetric','x_hr_wake'); return state.lab.mode==='prior' && state.lab.baselineDays===60 && document.getElementById('labBaseline').value==='60' && document.getElementById('labMetric').value==='x_hr_wake' && document.getElementById('labSummary').textContent.includes('15 min'); },
+    expect: true,
+  },
+  {
+    label: "scan excludes mechanical pairs",
+    eval: () => { state.lab.outcome = 'x_sed_min_60'; renderStage(); const keys = [...document.querySelectorAll('#labResults tbody tr')].map(r => r.dataset.cand); return keys.length === 24 && keys.every(k => !k.startsWith('x_sed_')) && DAYTIME_RULES.candidates.filter(k => !mechanical(k, state.lab.outcome)).length === 8; },
+    expect: true,
+  },
+  {
+    label: "metric inspection cannot shrink the predeclared BH family",
+    eval: () => { state.lab.outcome='x_sleep_eff'; renderStage(); const before=document.querySelectorAll('#labResults tbody tr').length; const el=document.getElementById('labMetric');el.value='x_hr_rec_med';el.dispatchEvent(new Event('change')); return before===DAYTIME_RULES.candidates.length*DAYTIME_RULES.lags.length && document.querySelectorAll('#labResults tbody tr').length===before; },
+    expect: true,
+  },
+  {
+    label: "custom rule text is escaped, not interpreted as markup",
+    eval: () => { const rule=DAYTIME_RULES.outcomes[0],saved=rule.reason,payload='<b data-lab-probe>literal text</b>';try{rule.reason=payload;renderStage();return !document.querySelector('#daytimeLab [data-lab-probe]') && document.getElementById('labSuggestions').textContent.includes(payload);}finally{rule.reason=saved;renderStage();} },
+    expect: true,
+  },
+  {
+    label: "no future pairing dates as-of historical date",
+    eval: () => { state.selected = '2026-09-01'; state.lab.outcome = 'x_sleep_eff'; render(); const maps = getLabSeriesMaps(); const sc = DaytimeAnalysis.scan(maps, state.lab.outcome, state.selected, {...DAYTIME_RULES, mode:'raw', mechanical}); return sc.rows.some(r => r.pairs.length >= 20) && sc.rows.every(r => r.pairs.every(p => p.xDate <= state.selected && p.yDate <= state.selected)); },
+    expect: true,
+  },
+  {
+    label: "zero-MAD baseline renders undefined z, not zero",
+    eval: () => { const saved=DX.daily.sed_bouts_60, selected=state.selected, metric=state.lab.metric; try { const fixture={}; for(let i=1;i<=90;i++)fixture[addDays('2026-11-03',-i)]=5; fixture['2026-11-03']=9; DX.daily.sed_bouts_60=fixture; state.selected='2026-11-03'; state.lab.metric='x_sed_bouts_60'; renderStage(); const rows=[...document.querySelectorAll('#labBaselines tbody tr')]; return rows.length===3 && rows.every(r=>r.textContent.includes('zero_mad') && r.textContent.includes('undefined')); } finally { DX.daily.sed_bouts_60=saved;state.selected=selected;state.lab.metric=metric;renderStage(); } },
+    expect: true,
+  },
+  {
+    label: "sparse outcome selection remains explicit and shows unavailable inference",
+    eval: () => { const el=document.getElementById('labOutcome');el.value='symptom.energy';el.dispatchEvent(new Event('change')); const maps=getLabSeriesMaps(),sc=DaytimeAnalysis.scan(maps,'symptom.energy',state.selected,{...DAYTIME_RULES,mode:'prior',baselineDays:60,mechanical}); return state.lab.outcome==='symptom.energy' && sc.rows.length>0 && sc.rows.every(r=>r.status==='insufficient' && r.p===1 && r.q===1) && document.getElementById('labResults').textContent.includes('insufficient'); },
+    expect: true,
+  },
+  {
+    label: "pre-era date baseline handles gracefully with explicit status",
+    eval: () => { state.selected = '2022-05-20'; render(); const tbody = document.getElementById('labBaselines'); if (!tbody) return false; const txt = tbody.textContent; return /insufficient|missing/.test(txt) && !txt.includes('NaN'); },
+    expect: true,
+  },
+  {
+    label: "ops toggle and day navigation still intact",
+    eval: () => { const prev = document.getElementById('btnPrevDay'), next = document.getElementById('btnNextDay'), ops = document.getElementById('btnOps'); return !!(prev && next && ops); },
+    expect: true,
+  },
+  {
+    label: "scroll to daytime lab on populated day",
+    eval: () => { state.selected = '2026-11-03'; state.view = 'day'; if (state.lab) state.lab.outcome = 'x_sleep_eff'; render(); const el = document.getElementById('daytimeLab'); if (!el) return false; el.scrollIntoView(); const r=el.getBoundingClientRect(); return r.top>=0 && r.top<innerHeight; },
+    after: 500,
+    expect: true,
+  },
+  {
+    shot: "daytime-desktop",
+    w: 1440,
+    h: 900,
+    settle: 800,
+  },
+  {
+    shot: "mobile-layout",
+    w: 390,
+    h: 844,
+    mobile: true,
+    settle: 300,
+  },
+  {
+    label: "mobile viewport layout prep",
+    eval: () => { const el = document.getElementById('daytimeLab'); if (!el) return false; el.scrollIntoView(); const r=el.getBoundingClientRect(); return r.top>=-1 && r.top<innerHeight; },
+    after: 300,
+    expect: true,
+  },
+  {
+    shot: "daytime-mobile",
+    w: 390,
+    h: 844,
+    mobile: true,
+    settle: 800,
+  },
+  {
+    label: "mobile 390 no document horizontal overflow and scanwrap confined",
+    eval: () => { const docSW = document.documentElement.scrollWidth; const w = window.innerWidth; const wrap = document.querySelector('#labResults .scanwrap'); const wrapConfined = wrap ? wrap.getBoundingClientRect().width <= w + 1 : false; return docSW <= w + 1 && wrapConfined; },
+    expect: true,
+  },
+  {
+    label: "dump lab baseline data",
+    eval: () => { state.selected = '2026-11-03'; if (typeof DaytimeAnalysis === 'undefined' || typeof DAYTIME_RULES === 'undefined' || typeof getLabSeriesMaps !== 'function') return null; const maps = getLabSeriesMaps(); const cand = (DAYTIME_RULES.candidates || [])[0]; return { asOf: state.selected, metric: cand, baselines: (DAYTIME_RULES.baselineWindows || [28,60,90]).map(d => DaytimeAnalysis.baseline(maps[cand] || {}, state.selected, d)) }; },
+    truthy: true,
+    dump: "baseline",
+  },
+  {
+    label: "dump lab scan data",
+    eval: () => { state.selected = '2026-11-03'; if (typeof DaytimeAnalysis === 'undefined' || typeof DAYTIME_RULES === 'undefined' || typeof getLabSeriesMaps !== 'function') return null; const maps = getLabSeriesMaps(); return { energy: DaytimeAnalysis.scan(maps, 'symptom.energy', state.selected, { candidates: DAYTIME_RULES.candidates, lags: DAYTIME_RULES.lags, mode: 'prior', historyDays: DAYTIME_RULES.historyDays, minPairs: DAYTIME_RULES.minPairs, minEffective: DAYTIME_RULES.minEffective, mechanical, baselineDays: 28 }), sleep_eff: DaytimeAnalysis.scan(maps, 'x_sleep_eff', state.selected, { candidates: DAYTIME_RULES.candidates, lags: DAYTIME_RULES.lags, mode: 'prior', historyDays: DAYTIME_RULES.historyDays, minPairs: DAYTIME_RULES.minPairs, minEffective: DAYTIME_RULES.minEffective, mechanical, baselineDays: 28 }) }; },
+    truthy: true,
+    dump: "scan",
+  },
+  {
+    label: "dump rendered baseline cells for independent UI audit",
+    eval: () => (({asOf:state.selected,metric:state.lab.metric,definition:DEF[state.lab.metric.slice(2)],rows:[...document.querySelectorAll('#labBaselines tbody tr')].map(r=>[...r.cells].map(c=>c.textContent.trim()))})),
+    truthy: true,
+    dump: "rendered",
+  },
+  {
+    label: "dump complete page inputs for independent reference",
+    eval: () => (({asOf:state.selected,series:getLabSeriesMaps(),rules:DAYTIME_RULES})),
+    truthy: true,
+    dump: "inputs",
+  },
+  {
+    label: "page geometry and lab visibility",
+    eval: () => { const el=document.getElementById('daytimeLab'),r=el.getBoundingClientRect(); const g={innerW:innerWidth,docSW:document.documentElement.scrollWidth,labTop:r.top,labWidth:r.width,visible:r.top>=-1 && r.top<innerHeight}; return g.visible && g.innerW===390 && g.docSW<=g.innerW ? g : null; },
+    truthy: true,
+    dump: "geometry",
+  },
+  {
+    label: "dump lab series maps summary",
+    eval: () => { if (typeof getLabSeriesMaps !== 'function') return null; const maps = getLabSeriesMaps(); const summary = {}; for (const [k, v] of Object.entries(maps)) { const dates = Object.keys(v).sort(); summary[k] = { count: dates.length, minDate: dates[0], maxDate: dates[dates.length - 1] }; } return summary; },
+    truthy: true,
+    dump: "maps",
+  },
+];

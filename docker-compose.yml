@@ -1,0 +1,29 @@
+services:
+  constellation:
+    build: .
+    # The pages and the API. Port 8765 is the pages' established origin (the prototype server's):
+    # logged events live in per-origin browser storage, so the port must not change.
+    # Host networking: the analyst reaches a local Ollama on the host's 127.0.0.1:11434, which a bridge
+    # network can't reach on every host. The server binds CONSTELLATION_API_HOST on the host's own
+    # interfaces: all of them by default (the local network, like the prototype server). There is no
+    # authentication; the Host guard (CONSTELLATION_ALLOWED_HOSTS) and the network are the boundary.
+    # Loopback only: CONSTELLATION_API_HOST=127.0.0.1 docker compose up -d.
+    network_mode: host
+    volumes:
+      - .:/app
+      # Read-only sources for Refresh: the store load and the snapshot exports read them.
+      # Garmin is the core source: place the warehouse at ./data/garmin/garmin_data.db or set CONSTELLATION_GARMIN_DB_HOST.
+      - ${CONSTELLATION_GARMIN_DB_HOST:-./data/garmin/garmin_data.db}:/data/garmin/garmin_data.db:ro
+    environment:
+      - CONSTELLATION_GARMIN_DB=/data/garmin/garmin_data.db
+      # Bind address on the host's interfaces (see above); 127.0.0.1 for loopback only.
+      - CONSTELLATION_API_HOST=${CONSTELLATION_API_HOST:-0.0.0.0}
+      # Extra allowed Host values (DNS-rebinding guard), e.g. the host's LAN IP so other devices can use the IP form.
+      - CONSTELLATION_ALLOWED_HOSTS=${CONSTELLATION_ALLOWED_HOSTS:-}
+    restart: unless-stopped
+    healthcheck:
+      test: ["CMD", "python3", "-c", "import urllib.request; urllib.request.urlopen('http://127.0.0.1:8765/api/health')"]
+      interval: 30s
+      timeout: 5s
+      retries: 3
+      start_period: 10s

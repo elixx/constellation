@@ -1,0 +1,176 @@
+    :root {
+      --bg: #10100e;
+      --bg-2: #171611;
+      --bg-3: #201e18;
+      --line: #322f27;
+      --ink: #ebe4d6;
+      --muted: #9c9488;
+      --faint: #6e685e;
+      --body: #d08a3a;
+      --good: #7d9a64;
+      --warn: #c4a05a;
+      --flag-bad: #c45c52;
+      --bg-4: #2a271f;
+      --gi: #9aaa62;
+    }
+    * { box-sizing: border-box; }
+    html, body { margin: 0; height: 100%; background: var(--bg); color: var(--ink); }
+    body { font-family: "IBM Plex Sans", sans-serif; font-size: 13px; }
+    button, input, select, textarea { font: inherit; color: inherit; }
+    button {
+      background: var(--bg-3);
+      border: 1px solid var(--line);
+      cursor: pointer;
+      min-height: 32px;
+      padding: 0 10px;
+    }
+    button:hover { border-color: var(--muted); }
+    button.on, button.active { border-color: var(--body); background: #2a2318; color: var(--body); }
+    button:focus-visible, input:focus-visible, select:focus-visible {
+      outline: 2px solid #e8c07a; outline-offset: 1px;
+    }
+    .app {
+      height: 100%;
+      display: grid;
+      grid-template-columns: 216px minmax(0, 1fr) 300px;
+      grid-template-rows: 44px auto minmax(0, 1fr) 72px;
+    }
+    header, .toolbar, .readout {
+      grid-column: 1 / -1;
+      display: flex;
+      align-items: center;
+      gap: 10px;
+      padding: 0 12px;
+      border-bottom: 1px solid var(--line);
+      background: var(--bg-2);
+    }
+    .readout { border-top: 1px solid var(--line); border-bottom: 0; font-family: "IBM Plex Mono", monospace; font-size: 11px; color: var(--muted); gap: 16px; overflow: auto; }
+    .brand { letter-spacing: 0.14em; font-weight: 600; font-size: 12px; min-width: 160px; }
+    .brand span { letter-spacing: 0; font-weight: 400; color: var(--faint); margin-left: 8px; font-size: 11px; }
+    .cov { color: var(--faint); font-size: 11px; margin-left: auto; font-family: "IBM Plex Mono", monospace; }
+    .toolbar { gap: 6px; flex-wrap: wrap; padding: 4px 12px; min-height: 40px; }
+    .toolbar select { background: var(--bg); border: 1px solid var(--line); min-height: 28px; }
+    .toolbar .gap { width: 8px; }
+    .toolbar button:disabled { opacity: 0.4; cursor: default; }
+    .toolbar label { color: var(--muted); font-size: 11px; display: flex; align-items: center; gap: 6px; }
+    .toolbar input[type="number"] {
+      width: 48px; background: var(--bg); border: 1px solid var(--line); min-height: 28px; padding: 0 4px;
+    }
+    .rail, .ops {
+      overflow: auto;
+      background: var(--bg);
+      padding: 8px;
+    }
+    .rail { border-right: 1px solid var(--line); }
+    .ops { border-left: 1px solid var(--line); background: var(--bg-2); }
+    .stage { min-width: 0; min-height: 0; display: flex; flex-direction: column; background: var(--bg); }
+    #chart { flex: 1; min-height: 280px; }
+    /* Legend bar: every plotted line and study, above the chart. Wraps, then scrolls. */
+    .legend { flex: none; display: flex; flex-wrap: wrap; align-items: center; gap: 0 12px; min-height: 28px; max-height: 80px;
+      overflow-y: auto; padding: 2px 10px; border-bottom: 1px solid var(--line); background: var(--bg-2); font-size: 12px; }
+    .legend button { background: transparent; border: 0; min-height: 24px; padding: 0 3px; }
+    .lg-item { display: inline-flex; align-items: center; gap: 2px; padding: 0 2px; border: 1px solid transparent; color: var(--ink); }
+    .lg-item:hover, .lg-item.hot { border-color: var(--line); background: var(--bg-3); }
+    .lg-item.hot { border-color: var(--body); }
+    .lg-item.idle { opacity: 0.5; }
+    .lg-item.src .lg-name { font-weight: 600; }
+    .lg-name { cursor: default; white-space: nowrap; }
+    .lg-res { color: var(--faint); font-family: "IBM Plex Mono", monospace; font-size: 10px; margin-left: 3px; cursor: default; }
+    .lg-x { color: var(--faint); font-size: 14px; line-height: 1; }
+    .lg-x:hover { color: var(--ink); }
+    .lg-cap { color: var(--faint); font-size: 11px; white-space: nowrap; }
+    .lg-study { display: inline-flex; align-items: center; gap: 4px; color: var(--muted); white-space: nowrap; }
+    .lg-empty { color: var(--faint); }
+    svg.ln { flex: none; display: block; }
+    .group { margin-bottom: 12px; }
+    .group h2, .ops h2 {
+      margin: 0 0 6px;
+      font-size: 10px;
+      letter-spacing: 0.12em;
+      text-transform: uppercase;
+      color: var(--faint);
+      font-family: "IBM Plex Mono", monospace;
+      font-weight: 500;
+    }
+    /* A rail row: the swatch (line sample; opens the look editor while the metric is selected) and the toggle. */
+    .mline { display: grid; grid-template-columns: 24px minmax(0, 1fr); align-items: center; }
+    .mline.on { background: #2a2318; }
+    .mline.hot { box-shadow: inset 2px 0 0 var(--body); }
+    .mstyle { display: grid; place-items: center; background: transparent; border: 0; min-height: 32px; padding: 0; }
+    .mstyle i { width: 8px; height: 8px; display: block; opacity: 0.75; }
+    .mline.on .mstyle:hover { background: var(--bg-4); }
+    .mrow {
+      display: grid;
+      grid-template-columns: 1fr auto;
+      gap: 8px;
+      align-items: center;
+      width: 100%;
+      text-align: left;
+      background: transparent;
+      border: 0;
+      min-height: 32px;
+      padding: 2px 4px 2px 0;
+      color: var(--muted);
+    }
+    .mrow.on { color: var(--ink); background: transparent; }
+    .mrow .unit { color: var(--faint); font-family: "IBM Plex Mono", monospace; font-size: 10px; }
+    .mrow .era { display: inline-flex; align-items: center; margin-left: 4px; vertical-align: -1px; color: var(--body); cursor: help; }
+    .empty { color: var(--faint); font-size: 12px; }
+    .railtop { display: flex; gap: 6px; margin-bottom: 8px; }
+    .rail .filter { flex: 1; min-width: 0; background: var(--bg-2); border: 1px solid var(--line); min-height: 30px; padding: 0 8px; }
+    .rail-none { flex: none; display: grid; place-items: center; width: 30px; min-height: 30px; padding: 0; background: var(--bg-2); color: var(--faint); }
+    .rail-none:hover:not(:disabled) { color: var(--ink); }
+    .rail-none:disabled { opacity: 0.4; cursor: default; }
+    .group h2 { display: flex; justify-content: space-between; cursor: pointer; user-select: none; padding: 4px 2px; }
+    .group h2 .cnt { color: var(--body); }
+    .group.closed .mline { display: none; }
+    .defcard { border: 1px solid var(--line); background: var(--bg); padding: 8px; margin-bottom: 12px; font-size: 12px; }
+    .defcard .t { font-weight: 600; color: var(--ink); }
+    .defcard .t .unit { color: var(--faint); font-family: "IBM Plex Mono", monospace; font-size: 10px; font-weight: 400; }
+    .defcard .p { color: var(--ink); margin: 6px 0 2px; line-height: 1.45; }
+    .defcard .m { color: var(--muted); margin: 4px 0; line-height: 1.45; }
+    .defcard .c { color: var(--faint); font-size: 11px; font-style: italic; }
+    .defcard .era { color: var(--warn); font-size: 11px; margin-top: 6px; }
+    .defcard dl { display: grid; grid-template-columns: auto 1fr; gap: 2px 8px; margin: 6px 0 0; font-family: "IBM Plex Mono", monospace; font-size: 11px; }
+    .defcard dt { color: var(--faint); }
+    .defcard dd { margin: 0; color: var(--ink); }
+    .flag { font-size: 11px; padding: 3px 6px; margin-top: 4px; border-left: 2px solid var(--warn); background: var(--bg-3); }
+    .flag.bad { border-color: var(--flag-bad); }
+    .flag.ctx { border-color: var(--faint); color: var(--muted); }
+    .flag.diag { border-color: #6f93ad; color: var(--muted); }
+    @media (prefers-reduced-motion: reduce) { * { transition: none !important; } }
+    @media (max-width: 1100px) {
+      .legend { max-height: 54px; }
+      .app { grid-template-columns: 180px 1fr; grid-template-rows: 44px auto 1fr 72px auto; }
+      .ops { grid-column: 1 / -1; max-height: 36vh; border-left: 0; border-top: 1px solid var(--line); }
+    }
+    .stage { position: relative; }
+    .ops-toggle { min-width: 34px; padding: 0 8px; }
+    .ops-toggle .ops-chev { display: inline-block; min-width: 1em; text-align: center; }
+    .app.ops-hidden .ops { display: none; }
+    @media (min-width: 1101px) { .app.ops-hidden { grid-template-columns: 216px minmax(0, 1fr); } }
+    .hover-tip { position: absolute; z-index: 5; pointer-events: none; display: none; padding: 3px 7px; border: 1px solid var(--line);
+      background: var(--bg-2); color: var(--ink); font-family: "IBM Plex Mono", monospace; font-size: 11px; white-space: nowrap; }
+    .hover-tip.on { display: block; }
+    .hover-tip svg.ln { display: inline-block; margin-right: 6px; vertical-align: -1px; }
+    .readout i { display: inline-block; width: 8px; height: 8px; margin-right: 5px; }
+    /* Line-look editor: a panel anchored to a swatch, placed by openStylePop(). */
+    .style-pop { position: fixed; z-index: 40; width: 240px; padding: 10px; border: 1px solid var(--muted); background: var(--bg-2);
+      box-shadow: 0 8px 24px rgba(0, 0, 0, 0.55); font-size: 12px; }
+    .style-pop[hidden] { display: none; }
+    .style-pop button { min-height: 26px; padding: 0 6px; }
+    .sp-h { display: flex; align-items: center; justify-content: space-between; gap: 8px; }
+    .sp-t { display: flex; align-items: center; gap: 6px; min-width: 0; font-weight: 600; }
+    .sp-t span { overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+    .style-pop .sp-x { border: 0; background: transparent; color: var(--muted); font-size: 16px; line-height: 1; }
+    .sp-l { margin: 10px 0 4px; font-family: "IBM Plex Mono", monospace; font-size: 10px; font-weight: 500; letter-spacing: 0.12em;
+      text-transform: uppercase; color: var(--faint); }
+    .sp-note { margin: -2px 0 6px; font-size: 11px; color: var(--warn); }
+    .sp-row { display: flex; flex-wrap: wrap; align-items: center; gap: 5px; }
+    .style-pop .sp-c { width: 22px; min-height: 22px; padding: 0; border-color: transparent; }
+    .style-pop .sp-c.def { border-radius: 50%; }
+    .style-pop .sp-c.on { outline: 2px solid var(--ink); outline-offset: 1px; }
+    .style-pop input[type="color"] { width: 28px; height: 22px; padding: 0; border: 1px solid var(--line); background: var(--bg); cursor: pointer; }
+    .sp-f { display: flex; gap: 6px; margin-top: 12px; }
+    .sp-f button:disabled { opacity: 0.4; cursor: default; }
+    #source option.muted, #source optgroup.muted { color: var(--muted); }

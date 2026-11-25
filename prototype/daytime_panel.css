@@ -1,0 +1,315 @@
+/* Daytime Lab Panel styles */
+#daytimeLab {
+  background: var(--bg-2);
+  border: 1px solid var(--line);
+  padding: 14px 16px;
+  margin-top: 14px;
+  margin-bottom: 14px;
+  min-width: 0;
+  box-sizing: border-box;
+}
+
+#daytimeLab h2 {
+  margin: 0 0 10px;
+  font-size: 15px;
+  letter-spacing: 0.04em;
+  color: var(--ink);
+  display: flex;
+  align-items: baseline;
+  justify-content: space-between;
+  flex-wrap: wrap;
+  gap: 6px;
+}
+
+#daytimeLab h2 small {
+  font-size: 11px;
+  font-weight: normal;
+  color: var(--faint);
+  font-family: "IBM Plex Mono", monospace;
+}
+
+#daytimeLab h3 {
+  margin: 14px 0 6px;
+  font: 500 11px "IBM Plex Mono", monospace;
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+  color: var(--faint);
+}
+
+.lab-section {
+  margin-bottom: 16px;
+  min-width: 0;
+}
+
+.lab-ctl-row {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px 12px;
+  align-items: center;
+  margin-bottom: 8px;
+  min-width: 0;
+}
+
+.lab-ctl-row label {
+  color: var(--muted);
+  font-size: 11px;
+  display: inline-flex;
+  gap: 6px;
+  align-items: center;
+  flex-wrap: wrap;
+  min-width: 0;
+}
+
+.lab-select {
+  background: var(--bg);
+  border: 1px solid var(--line);
+  color: var(--ink);
+  min-height: 32px;
+  padding: 4px 8px;
+  font-size: 12px;
+  max-width: 100%;
+  box-sizing: border-box;
+  min-width: 0;
+}
+
+.lab-tip {
+  display: inline-block;
+  cursor: help;
+  color: var(--body);
+  font-family: "IBM Plex Mono", monospace;
+  font-size: 12px;
+  margin-left: 4px;
+}
+
+.lab-metric-desc {
+  font-size: 11px;
+  color: var(--faint);
+  margin-top: 4px;
+  line-height: 1.4;
+  overflow-wrap: break-word;
+  word-break: break-word;
+}
+
+.lab-summary-box {
+  background: var(--bg);
+  border: 1px solid var(--line);
+  padding: 8px 12px;
+  margin-bottom: 8px;
+  font-size: 12px;
+  line-height: 1.45;
+  overflow-wrap: break-word;
+  word-break: break-word;
+  min-width: 0;
+}
+
+.lab-summary-box b {
+  color: var(--ink);
+  font-family: "IBM Plex Mono", monospace;
+}
+
+.lab-table {
+  width: 100%;
+  border-collapse: collapse;
+  font-size: 12px;
+  margin-top: 4px;
+}
+
+.lab-table th {
+  text-align: left;
+  font: 500 10px "IBM Plex Mono", monospace;
+  color: var(--faint);
+  text-transform: uppercase;
+  letter-spacing: 0.08em;
+  padding: 4px 6px;
+  border-bottom: 1px solid var(--line);
+}
+
+.lab-table td {
+  padding: 5px 6px;
+  border-bottom: 1px solid var(--line);
+  font-variant-numeric: tabular-nums;
+}
+
+.lab-table .num {
+  font-family: "IBM Plex Mono", monospace;
+  text-align: right;
+}
+
+.lab-status {
+  display: inline-block;
+  padding: 1px 5px;
+  font-family: "IBM Plex Mono", monospace;
+  font-size: 10px;
+  border-radius: 2px;
+  text-transform: uppercase;
+}
+
+.lab-status-ok {
+  background: rgba(125, 154, 100, 0.15);
+  color: var(--good);
+}
+
+.lab-status-insufficient {
+  background: rgba(196, 92, 82, 0.15);
+  color: var(--ms);
+}
+
+.lab-status-missing {
+  background: rgba(139, 155, 184, 0.15);
+  color: var(--muted);
+}
+
+.lab-status-zero_mad {
+  background: rgba(208, 138, 58, 0.15);
+  color: var(--warn);
+}
+
+.lab-status-constant, .lab-status-low_neff, .lab-status-autocorr_unavailable {
+  background: rgba(208, 138, 58, 0.15);
+  color: var(--warn);
+}
+
+.lab-suggestions-list {
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(280px, 1fr));
+  gap: 8px;
+  margin-top: 6px;
+  min-width: 0;
+}
+
+.sug-item {
+  background: var(--bg);
+  border: 1px solid var(--line);
+  padding: 8px 10px;
+  display: flex;
+  flex-direction: column;
+  justify-content: space-between;
+  gap: 6px;
+  min-width: 0;
+  box-sizing: border-box;
+}
+
+.sug-head {
+  display: flex;
+  justify-content: space-between;
+  align-items: baseline;
+  flex-wrap: wrap;
+  gap: 4px;
+}
+
+.sug-head b {
+  font-size: 12px;
+  color: var(--ink);
+}
+
+.sug-head small {
+  font-family: "IBM Plex Mono", monospace;
+  color: var(--faint);
+  font-size: 10px;
+}
+
+.sug-reason {
+  font-size: 11px;
+  color: var(--muted);
+  line-height: 1.35;
+  overflow-wrap: break-word;
+  word-break: break-word;
+}
+
+.sug-footer {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  flex-wrap: wrap;
+  gap: 6px;
+  margin-top: 4px;
+}
+
+.sug-count {
+  font-family: "IBM Plex Mono", monospace;
+  font-size: 11px;
+  color: var(--faint);
+}
+
+.btn-sug {
+  background: var(--bg-3);
+  border: 1px solid var(--line);
+  color: var(--ink);
+  font-size: 11px;
+  padding: 3px 8px;
+  cursor: pointer;
+  font-family: "IBM Plex Mono", monospace;
+}
+
+.btn-sug:hover {
+  background: var(--bg-4);
+  border-color: var(--body);
+}
+
+.sug-ineligible {
+  font-size: 10px;
+  color: var(--ms);
+  font-family: "IBM Plex Mono", monospace;
+}
+
+.lab-hint {
+  background: var(--bg);
+  border: 1px solid var(--line);
+  padding: 6px 10px;
+  margin-bottom: 4px;
+  font-size: 12px;
+  line-height: 1.4;
+  overflow-wrap: break-word;
+  word-break: break-word;
+}
+
+.lab-hint-kind {
+  font-family: "IBM Plex Mono", monospace;
+  font-size: 10px;
+  text-transform: uppercase;
+  color: var(--body);
+  margin-right: 4px;
+}
+
+.lab-explainer {
+  border-top: 1px dashed var(--line);
+  padding-top: 10px;
+  margin-top: 14px;
+  overflow-wrap: break-word;
+  word-break: break-word;
+}
+
+.lab-explainer p {
+  margin: 4px 0;
+  line-height: 1.4;
+}
+
+.lab-empty {
+  color: var(--faint);
+  font-size: 12px;
+  padding: 12px;
+  text-align: center;
+  background: var(--bg);
+  border: 1px dashed var(--line);
+}
+
+.lab-warn {
+  color: var(--warn);
+}
+
+@media (max-width: 720px) {
+  #daytimeLab {
+    padding: 10px;
+  }
+  .lab-suggestions-list {
+    grid-template-columns: 1fr;
+  }
+  .lab-ctl-row label {
+    flex-basis: 100%;
+    justify-content: space-between;
+  }
+  .lab-select {
+    max-width: 100%;
+    width: 100%;
+  }
+}

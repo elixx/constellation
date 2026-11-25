@@ -1,0 +1,16 @@
+    .rf { display: flex; align-items: center; gap: 8px; flex-wrap: wrap; }
+    .rf a.rf-nav { color: var(--muted); text-decoration: none; font-size: 12px; }
+    .rf a.rf-nav:hover { color: var(--ink); }
+    .rf .rf-built { color: var(--faint); font-size: 11px; font-family: "IBM Plex Mono", ui-monospace, monospace; white-space: nowrap; }
+    .rf .rf-built.fresh { color: var(--good, #7d9a64); }
+    .rf button.rf-btn { min-width: 84px; }
+    .rf button.rf-btn[disabled] { opacity: 0.75; cursor: progress; }
+    .rf-msg { position: fixed; top: 52px; right: 12px; z-index: 60; max-width: min(380px, calc(100vw - 24px));
+      background: var(--bg-2); border: 1px solid var(--line); padding: 10px 12px 10px 12px; font-size: 12px;
+      line-height: 1.45; color: var(--ink); box-shadow: 0 6px 24px rgba(0, 0, 0, 0.45); }
+    .rf-msg[hidden] { display: none; }
+    .rf-msg.err { border-color: var(--ms, #c45c52); }
+    .rf-msg code { font-family: "IBM Plex Mono", ui-monospace, monospace; font-size: 11px; }
+    .rf-msg a { color: var(--body, #d08a3a); }
+    .rf-msg pre { margin: 6px 0 0; max-height: 160px; overflow: auto; font-size: 10.5px; white-space: pre-wrap; color: var(--muted); }
+    .rf-msg .rf-x { float: right; margin: -4px -4px 0 8px; min-height: 0; padding: 0 6px; background: transparent; border: 0; color: var(--muted); }
