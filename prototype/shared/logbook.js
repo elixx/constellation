@@ -559,8 +559,8 @@
         <h2>Add a field</h2>
         <form class="form" id="fieldform">
           <div class="add-field">
-            <label>Key <input id="fkey" placeholder="gi.blood" required /></label>
-            <label>Label <input id="flabel" placeholder="Blood in stool" /></label>
+            <label>Key <input id="fkey" placeholder="my.field" required /></label>
+            <label>Label <input id="flabel" placeholder="e.g. Headache" /></label>
             <label>Type
               <select id="ftype">
                 <option>number</option>

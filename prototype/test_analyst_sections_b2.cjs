@@ -270,14 +270,14 @@ function buildOps(eventCount) {
     E('h2', {}, 'Add a field'),
     E('form', { class: 'form', id: 'fieldform' },
       E('div', { class: 'add-field' },
-        E('label', {}, 'Key ', E('input', { id: 'fkey', placeholder: 'gi.blood', required: '', value: 'gi.severity' })),
-        E('label', {}, 'Label ', E('input', { id: 'flabel', placeholder: 'Blood in stool', value: 'GI severity' })),
+        E('label', {}, 'Key ', E('input', { id: 'fkey', placeholder: 'my.field', required: '', value: 'sample.field' })),
+        E('label', {}, 'Label ', E('input', { id: 'flabel', placeholder: 'e.g. Headache', value: 'Sample field' })),
         E('label', {}, 'Type ', E('select', { id: 'ftype' },
           E('option', { selected: '' }, 'number'), E('option', {}, 'text'), E('option', {}, 'bool'), E('option', {}, 'scale10'))),
         E('label', {}, 'Unit ', E('input', { id: 'funit', placeholder: 'mg, °C, …', value: '' }))),
       E('p', { id: 'fieldhint', class: 'hint', role: 'status' }, ''),
       E('button', { type: 'submit' }, 'Add field definition')),
-    E('p', { class: 'empty' }, 'Field defs: gi.severity · scale10'));
+    E('p', { class: 'empty' }, 'Field defs: sample.field · scale10'));
 }
 
 function buildRail(rowCount) {
@@ -629,7 +629,7 @@ test('ops: logbook form, kinds, events and user-written notes', () => {
   assert.equal(s.shown.when, '2026-11-10T21:30');
   assert.equal(s.shown.events.length, 2);
   assert.equal(s.shown.events[1].draft, true);
-  assert.equal(s.shown.field_defs, 'Field defs: gi.severity · scale10');
+  assert.equal(s.shown.field_defs, 'Field defs: sample.field · scale10');
   assert.deepEqual(J(s.notes), ['Slept poorly, woke twice. body 0', 'Bloating in the evening. body 1']);
   const ctl = s.controls.map(c => c.id);
   assert.ok(ctl.includes('opsKind_sleep_note'));
